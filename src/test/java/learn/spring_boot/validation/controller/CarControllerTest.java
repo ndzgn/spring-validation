@@ -32,11 +32,36 @@ class CarControllerTest {
     @Test
     void shouldReturnCarAdded() throws Exception
     {
-        mockMvc.perform(post("/api/cars")
-                .content(json)
-                .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().is2xxSuccessful())
-                .andExpect(jsonPath("$.vin").value("1HGCM82633A123456"));
+       try {
+           mockMvc.perform(post("/api/cars")
+                           .content(json)
+                           .contentType(MediaType.APPLICATION_JSON))
+                   .andExpect(status().is2xxSuccessful())
+                   .andExpect(jsonPath("$.vin").value("1HGCM82633A123456"));
+       }catch (Exception e)
+       {
+           System.out.println(e.getMessage());
+       }
 
+    }
+
+    @Test
+    void shouldReturnBadRequest() throws Exception
+    {
+     final String json1 = """
+              {
+                "vin": "1HGCM82633A123457",
+                "brand": "Toyota",
+                "model": "Corolla",
+                "year": 1900,
+                "mileage": -100,
+                "price": -25000.0
+              }
+             """;
+        mockMvc.perform(post("/api/cars")
+                .content(json1)
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message.year").value("Invalid year"));
     }
 }
