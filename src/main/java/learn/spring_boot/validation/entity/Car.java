@@ -7,8 +7,9 @@ import lombok.Data;
 
 @Data
 public class Car {
-    @NotNull
+
     @Pattern(regexp = "^[A-HJ-NPR-Z0-9]{17}$", message = "Invalid VIN")
+    @NotEmpty
     private String vin;
 
     @NotBlank

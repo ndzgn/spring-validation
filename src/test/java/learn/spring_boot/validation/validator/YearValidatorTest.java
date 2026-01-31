@@ -2,6 +2,7 @@ package learn.spring_boot.validation.validator;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import jakarta.validation.Payload;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -50,12 +51,21 @@ class YearValidatorTest {
             {
                 return min;
             }
+
+            @Override
+            public Class<?>[] groups() {
+                return new Class[0];
+            }
+
+            @Override
+            public Class<? extends Payload>[] payload() {
+                return new Class[0];
+            }
         };
     }
 
     @Test
     void shouldReturnTrueWhenYearIsValid() {
-        //Given
         ValidYear validYear = createAnnotation(2010);
         validator.initialize(validYear);
         assertTrue(validator.isValid(2023, context));

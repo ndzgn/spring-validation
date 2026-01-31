@@ -1,6 +1,7 @@
 package learn.spring_boot.validation.validator;
 
 import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
 
 
 import java.lang.annotation.*;
@@ -12,4 +13,6 @@ import java.lang.annotation.*;
 public @interface ValidYear {
     String message() default "{jakarta.validation.constraints.ValidYear.message}";
     int min() default 2010;
+    Class<?>[]  groups() default {};
+    Class<? extends Payload>[] payload() default {};
 }
